@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة التحكم — شجرة العرجان</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+<style>
+  :root{--g:#1f4d3a;--gold:#c9a24a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#f4f1ea;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
+  body{display:flex;flex-direction:column;height:100dvh}
+  header{background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:3px solid var(--gold);flex:none}
+  header h1{font-size:1rem;margin:0;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header small{display:block;font-weight:400;opacity:.8;font-size:.75rem}
+  nav a{color:#fff;text-decoration:none;font-size:.85rem;padding:6px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.35);white-space:nowrap}
+  nav a.on{background:var(--gold);border-color:var(--gold);color:#2b2208;font-weight:700}
+  .wrap{position:relative;flex:1;min-height:0}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+  .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#5f6b66;font-size:.95rem}
+  .load i{width:34px;height:34px;border:3px solid #d8d2c2;border-top-color:var(--g);border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .alt{font-size:.8rem}.alt a{color:var(--g)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌳 شجرة أنساب قبائل العرجان<small>لوحة التحكم (خاصة)</small></h1>
+  <nav><a href="./">صفحة المساهمين</a></nav>
+</header>
+<div class="wrap">
+  <div class="load" id="ld"><i></i><span>جاري تحميل الصفحة…</span><span class="alt">إذا تأخرت، <a href="https://script.google.com/macros/s/AKfycbwUIQnKO2rw4GEcUea8azhZjhikzv5wpvw4SPIhO5NHE3cfdHeWTidmlOQRrxrc9o5f3A/exec?page=admin" target="_top">افتحها مباشرة من هنا</a></span></div>
+  <iframe id="app" src="https://script.google.com/macros/s/AKfycbwUIQnKO2rw4GEcUea8azhZjhikzv5wpvw4SPIhO5NHE3cfdHeWTidmlOQRrxrc9o5f3A/exec?page=admin" title="لوحة التحكم — شجرة العرجان" allow="clipboard-write; fullscreen" onload="document.getElementById('ld').style.display='none'"></iframe>
+</div>
+</body>
+</html>
