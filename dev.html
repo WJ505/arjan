@@ -175,6 +175,15 @@ img,svg{max-width:100%}
   .band{display:none}.tf{height:calc(100dvh - 16px);min-height:300px}.scroll{padding-bottom:130px}
   .ap{max-width:440px;left:auto}.ap-b button{height:40px}.zoom{top:54px;bottom:auto}
 }
+.oc.gen{padding-left:94px}
+.gr{position:absolute;left:0;width:86px;z-index:2;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 2px;text-align:center;line-height:1.25;transform:translateY(-50%);box-shadow:0 1px 3px rgba(15,40,30,.06)}
+.gr b{display:block;font-size:11px;color:var(--g)}
+.gr span{display:block;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.gr small{display:block;font-size:10px;color:var(--mut);white-space:nowrap}
+.gr.on{border:1.5px solid var(--g)}
+.gr.doc{background:var(--gold1);border-color:var(--gold)}.gr.doc b,.gr.doc span{color:var(--gold9)}
+.zoom{left:auto!important;right:10px}
+.grh{position:absolute;left:0;top:-30px;width:86px;text-align:center;font-size:10px;color:var(--mut)}
   .devtag{font-style:normal;font-size:.72em;font-weight:600;background:#f2b84b;color:#3a2a00;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle;white-space:nowrap}
   .genlink{margin-inline-start:auto;font-size:.85rem;font-weight:600;color:#0e6b4a;text-decoration:none;border:1px solid #bfdccd;background:#eef6f2;border-radius:999px;padding:6px 12px;white-space:nowrap}
   .genlink:hover{background:#dcefe5}
@@ -276,10 +285,9 @@ img,svg{max-width:100%}
 <div class="viewer" id="oldView"><div class="vbar"><span>شجرة العرجان السابقة — إعداد وإحصاء الأستاذ/ عبدالله بن مجاد بن شطيف رحمه الله (الطبعة الأولى ١٤٢٧هـ)</span><button id="oldZoom">＋ تكبير</button><button id="oldClose">✕</button></div><div class="vbox" id="oldBox"><img id="oldBig" alt="شجرة أنساب قبائل العرجان السابقة"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>window.__API__='https://script.google.com/macros/s/AKfycbwUIQnKO2rw4GEcUea8azhZjhikzv5wpvw4SPIhO5NHE3cfdHeWTidmlOQRrxrc9o5f3A/exec';</script>
 <script>
 window.__TREE__=window.__TREE_IN__||/*__DATA__*/null;
-window.__API__=window.__API__||/*__API__*/'';
+window.__API__=window.__API__||/*__API__*/'https://script.google.com/macros/s/AKfycbwUIQnKO2rw4GEcUea8azhZjhikzv5wpvw4SPIhO5NHE3cfdHeWTidmlOQRrxrc9o5f3A/exec';
 window.__OLD_TREE_IMG__=window.__OLD_TREE_IMG__||/*__IMG__*/'';
 (function start(){
 const $=id=>document.getElementById(id);
@@ -349,7 +357,7 @@ function renderTree(how){
   $('crumbs').innerHTML=chain.map((c,i)=>i<chain.length-1?`<button data-j="${c.id}">${esc(shown(c).name)}</button><i>‹</i>`:`<span style="font-size:12px;font-weight:700;color:var(--g);white-space:nowrap">${esc(shown(c).name)}</span>`).join('');
   const cr=$('crumbs');cr.scrollLeft=-cr.scrollWidth;
   $('back').disabled=!par;
-  $('oc').innerHTML=`<svg class="ocl" id="ocl" aria-hidden="true"></svg>
+  $('oc').classList.add('gen');$('oc').innerHTML=`<svg class="ocl" id="ocl" aria-hidden="true"></svg>
     ${par?`<div class="lv par">${card(par,'ghost','data-up="1"')}</div>`:''}
     <div class="lv">${card(f,'foc','data-f="1" id="focNode"')}</div>
     ${ks.length?`<div class="kids" id="kids">${ks.map(k=>card(k,'',`data-k="${k.id}"`)).join('')}</div>`:`<div class="empty">${stOf(f.id)==='del'?'هذا الاسم عليه طلب حذف.':'لا يوجد أبناء مسجّلون لـ<b>'+esc(shown(f).name)+'</b> بعد.<br>أضفهم من زر «إضافة ابن».'}</div>`}`;
@@ -357,6 +365,30 @@ function renderTree(how){
   renderPanel();drawLines();
   if(how!=='keep')$('scroll').scrollTop=0;
 }
+
+// ----- سنوات الأجيال -----
+const GEN0=1505,GENL=30;
+const h2g=h=>Math.round(h*32/33+622),g2h=g=>Math.round((g-622)*33/32);
+function genDepth(id){return chainTo(id).length}
+function genAnchors(){const byD={};
+  const all=D.nodes.concat(S.adds);
+  all.forEach(n=>{if(!inBranch(n.id))return;const s=shown(n);if(S.dels[n.id])return;const y=+s.by;if(!y)return;
+    const gy=s.cal==='م'?y:h2g(y);if(gy<1400||gy>2030)return;const d=genDepth(n.id);(byD[d]=byD[d]||[]).push(gy)});
+  return byD}
+function genRange(g,byD){
+  if(byD[g]){const v=byD[g],a=Math.min(...v),b=Math.max(...v);return a===b?{a:a-5,b:b+5,doc:1}:{a,b,doc:1}}
+  const med=v=>v.slice().sort((x,y)=>x-y)[v.length>>1];
+  const ks=Object.keys(byD).map(Number).sort((x,y)=>x-y);
+  let lo=null,hi=null;ks.forEach(k=>{if(k<g)lo=k;if(k>g&&hi==null)hi=k});
+  let c,d;
+  if(lo!=null&&hi!=null){const yl=med(byD[lo]),yh=med(byD[hi]);c=yl+(g-lo)*(yh-yl)/(hi-lo);d=Math.min(g-lo,hi-g)}
+  else if(lo!=null){c=med(byD[lo])+(g-lo)*GENL;d=g-lo}
+  else if(hi!=null){c=med(byD[hi])-(hi-g)*GENL;d=hi-g}
+  else{c=GEN0+(g-1)*GENL;d=g+1}
+  const u=Math.min(45,12+d*5),r5=v=>Math.round(v/5)*5;
+  return {a:r5(c-u),b:Math.min(2026,r5(c+u))}}
+function genPill(g,y,byD,on){const r=genRange(g,byD);
+  return `<div class="gr${r.doc?' doc':''}${on?' on':''}" style="top:${y}px"><b>الجيل ${ar(g)}</b><span>${ar(r.a)}–${ar(r.b)}م</span><small>${r.doc?'فيه سنة موثّقة':ar(g2h(r.a))+'–'+ar(g2h(r.b))+'هـ'}</small></div>`}
 function drawLines(){const oc=$('oc'),svg=$('ocl');if(!svg)return;const W=oc.scrollWidth,H=oc.scrollHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const R=el=>({x:el.offsetLeft+el.offsetWidth/2,t:el.offsetTop,b:el.offsetTop+el.offsetHeight,l:el.offsetLeft,r:el.offsetLeft+el.offsetWidth});
   const pos=el=>{let x=0,y=0,e=el;while(e&&e!==oc){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x:x+el.offsetWidth/2,t:y,b:y+el.offsetHeight}};
@@ -371,7 +403,13 @@ function drawLines(){const oc=$('oc'),svg=$('ocl');if(!svg)return;const W=oc.scr
       if(tops.length>1)x2=trunkX;
       ln(x1,y,x2,y);r.forEach(k=>ln(k.x,y,k.x,k.t))});
     if(tops.length>1)ln(trunkX,tops[0]-14,trunkX,tops[tops.length-1]-14)}
-  svg.innerHTML=L.join('')}
+  svg.innerHTML=L.join('');
+  oc.querySelectorAll('.gr,.grh').forEach(e=>e.remove());
+  const g=genDepth(S.focus),byD=genAnchors(),mid=o=>(o.t+o.b)/2;let gh='<div class="grh">سنوات الجيل</div>';
+  if(up)gh+=genPill(g-1,mid(pos(up)),byD);
+  gh+=genPill(g,mid(F),byD,true);
+  if(kids.length){const t0=Math.min(...kids.map(k=>k.t)),r0=kids.filter(k=>k.t===t0)[0];gh+=genPill(g+1,mid(r0),byD)}
+  oc.insertAdjacentHTML('beforeend',gh)}
 addEventListener('resize',()=>drawLines());
 function renderPanel(){const f=node(S.focus),s=shown(f),st=stOf(f.id),fx=isFixed(f.id),ch=chainTo(f.id);
   const lin=pathOf(f.parent).slice().reverse().slice(0,3);
