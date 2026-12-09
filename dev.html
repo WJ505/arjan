@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache">
+<script>/* تحديث تلقائي: إذا نُشر تعديل جديد يحمّل المتصفح النسخة الأحدث بدل المحفوظة */
+window.DEV_VER='2026-12-09-7';
+fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const m=t.match(/DEV_VER='([^']+)'/);if(m&&m[1]!==window.DEV_VER&&!sessionStorage.getItem('devv-'+m[1])){sessionStorage.setItem('devv-'+m[1],1);location.reload()}}).catch(()=>{});
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نسخة المطورين (المساهمين) — بوابة أنساب العرجان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
