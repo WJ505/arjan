@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* تحديث تلقائي: إذا نُشر تعديل جديد يحمّل المتصفح النسخة الأحدث بدل المحفوظة */
-window.DEV_VER='2026-12-09-7';
+window.DEV_VER='2026-12-09-8';
 fetch(location.pathname,{cache:'no-cache'}).then(r=>r.text()).then(t=>{const m=t.match(/DEV_VER='([^']+)'/);if(m&&m[1]!==window.DEV_VER&&!sessionStorage.getItem('devv-'+m[1])){sessionStorage.setItem('devv-'+m[1],1);location.reload()}}).catch(()=>{});
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -191,6 +191,12 @@ img,svg{max-width:100%}
 .grk{position:absolute;left:0;bottom:6px;width:86px;font-size:9.5px;color:var(--mut);line-height:1.6;text-align:center}.grk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px;vertical-align:middle;border:1px solid var(--gold);background:var(--gold1)}.grk i.k2{background:#fff;border-style:dashed}
 .gr.doc{background:var(--gold1);border-color:var(--gold)}.gr.doc b,.gr.doc span{color:var(--gold9)}
 .zoom{left:auto!important;right:10px}
+.gr em.gk{display:block;font-size:9.5px;font-style:normal;color:var(--mut);border-top:1px dashed var(--line);margin-top:2px;padding-top:1px}.gr em.gk.d{color:var(--gold9);font-weight:700}.gr em.gk.m{color:var(--g)}
+.nd .gy{display:block;font-size:10px;font-style:normal;color:var(--mut);margin-top:1px}
+.nd.foc .gy{color:#cfe6db}.nd .gy.doc{color:var(--gold9);font-weight:700}.nd.foc .gy.doc{color:#ffe7a8}
+.gprev{background:var(--gold1);border:1px solid #ead9b0;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.7;color:var(--gold9)}
+.gprev:empty{display:none}
+.gwarn{display:block;margin-top:6px;color:var(--red);font-weight:700}
 .grh{position:absolute;left:0;top:-30px;width:86px;text-align:center;font-size:10px;color:var(--mut)}
   .devtag{font-style:normal;font-size:.72em;font-weight:600;background:#f2b84b;color:#3a2a00;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle;white-space:nowrap}
   .genlink{margin-inline-start:auto;font-size:.85rem;font-weight:600;color:#0e6b4a;text-decoration:none;border:1px solid #bfdccd;background:#eef6f2;border-radius:999px;padding:6px 12px;white-space:nowrap}
@@ -214,7 +220,7 @@ img,svg{max-width:100%}
 <div class="band"><div class="in"><small>الرئيسية ‹ نسخة المطورين (المساهمين)</small><h1>شجرة الأنساب — اضغط على أي اسم</h1></div></div>
 <div class="wrap">
   <div class="tools">
-    <label class="srch"><span style="position:absolute;width:1px;height:1px;overflow:hidden">ابحث في الشجرة</span><input id="q" type="search" placeholder="ابحث عن اسم للانتقال إليه…" autocomplete="off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5f6b66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></label>
+    <label class="srch"><span style="position:absolute;width:1px;height:1px;overflow:hidden">ابحث في الشجرة</span><input id="q" type="search" placeholder="ابحث باسم أو باسم ثلاثي: محمد سعد ناصر" autocomplete="off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5f6b66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></label>
     <div class="chips" id="chips"></div>
   </div>
   <div class="tf" id="tf">
@@ -240,6 +246,7 @@ img,svg{max-width:100%}
   <div class="box"><div class="bh"><span>بيانات الأبناء</span><span id="mAddN" style="font-weight:500;color:var(--mut)"></span></div>
     <div class="bb" id="mAddRows"></div>
     <div class="bb" style="padding-top:0"><button class="addrow" id="mAddRow">+ إضافة سطر</button></div></div>
+  <div class="gprev" id="mAddPrev"></div>
   <div class="note" id="mAddEx"></div>
   <div class="acts"><button class="btn btn-o" data-close>إلغاء</button><button class="btn btn-p" id="mAddOk">إضافة</button></div>
 </div></div>
@@ -254,6 +261,7 @@ img,svg{max-width:100%}
   </div>
   <label class="lbl">اللقب (اختياري)<input class="inp" id="mEditLine2" placeholder="مثال: أبو سعد"></label>
 <div style="display:flex;gap:8px"><label class="lbl" style="flex:1">سنة الميلاد (اختياري)<input class="inp" id="mEditBy" inputmode="numeric" maxlength="4" placeholder="مثال: ١٣٩٥"></label><label class="lbl" style="flex:0 0 110px">التقويم<select class="inp" id="mEditCal"><option value="هـ">هجري</option><option value="م">ميلادي</option></select></label></div>
+<div class="gprev" id="mEditPrev"></div>
   <div class="why" id="mEditWhy"><b>سبب التعديل <span class="req">*</span></b>
     <div class="pills"><button type="button">خطأ إملائي</button><button type="button">الاسم المتعارف عليه</button><button type="button">حسب الوثائق</button><button type="button">سبب آخر</button></div>
     <label class="lbl">التوضيح (يساعد المسؤول على الاعتماد)<textarea class="ta" id="mEditNote" placeholder="مثال: الاسم الصحيح كما في صك حصر الورثة"></textarea></label></div>
@@ -367,7 +375,7 @@ $('chips').addEventListener('click',e=>{const c=e.target.closest('[data-b]');if(
 // ----- tree -----
 const RM=matchMedia('(prefers-reduced-motion: reduce)');let busy=false;
 function card(n,cls,attr){const s=shown(n),st=stOf(n.id);
-  return `<button class="nd ${cls||''} ${st} ${isFixed(n.id)?'fx':''}" ${attr||''} aria-label="${esc(s.name)} — ${esc(sub(n))}"><b>${esc(s.name)}${s.line2?' <small style="display:inline">('+esc(s.line2)+')</small>':''}</b><small>${esc(sub(n))}</small></button>`}
+  return `<button class="nd ${cls||''} ${st} ${isFixed(n.id)?'fx':''}" ${attr||''} aria-label="${esc(s.name)} — ${esc(sub(n))}"><b>${esc(s.name)}${s.line2?' <small style="display:inline">('+esc(s.line2)+')</small>':''}</b><small>${esc(sub(n))}</small>${genCardLine(n)}</button>`}
 function renderTree(how){
   if(S.focus==null||!node(S.focus)||!inBranch(S.focus))S.focus='R';
   S.branch=branchOfId(S.focus);renderChips();
@@ -375,7 +383,7 @@ function renderTree(how){
   $('crumbs').innerHTML=chain.map((c,i)=>i<chain.length-1?`<button data-j="${c.id}">${esc(shown(c).name)}</button><i>‹</i>`:`<span style="font-size:12px;font-weight:700;color:var(--g);white-space:nowrap">${esc(shown(c).name)}</span>`).join('');
   const cr=$('crumbs');cr.scrollLeft=-cr.scrollWidth;
   $('back').disabled=!par;
-  $('oc').classList.add('gen');$('oc').innerHTML=`<svg class="ocl" id="ocl" aria-hidden="true"></svg>
+  GCB=null;$('oc').classList.add('gen');$('oc').innerHTML=`<svg class="ocl" id="ocl" aria-hidden="true"></svg>
     ${par?`<div class="lv par">${card(par,'ghost','data-up="1"')}</div>`:''}
     <div class="lv">${card(f,'foc','data-f="1" id="focNode"')}</div>
     ${ks.length?`<div class="kids" id="kids">${ks.map(k=>card(k,'',`data-k="${k.id}"`)).join('')}</div>`:`<div class="empty">${stOf(f.id)==='del'?'هذا الاسم عليه طلب حذف.':'لا يوجد أبناء مسجّلون لـ<b>'+esc(shown(f).name)+'</b> بعد.<br>أضفهم من زر «إضافة ابن».'}</div>`}`;
@@ -395,29 +403,42 @@ function genYear(n){if(!n||S.dels[n.id])return 0;const s=shown(n),y=+yrNum(s.by)
 function genBase(){const v=[];D.nodes.concat(S.adds).forEach(n=>{if(!inBranch(n.id))return;const y=genYear(n);if(y)v.push(y-(genDepth(n.id)-1)*GENL)});
   if(!v.length)return {y:GEN0,n:0};v.sort((x,y)=>x-y);const m=v.length>>1,md=v.length%2?v[m]:(v[m-1]+v[m])/2;return {y:Math.round(md),n:v.length}}
 let GB={y:GEN0,n:0};
-function genAnchors(fid){const byD={},add=(n,d)=>{const y=genYear(n);if(y)(byD[d]=byD[d]||[]).push({y,name:shown(n).name})};
+let GPREV=null;
+function genAnchors(fid){const byD={},pv=GPREV&&!!document.querySelector('.modal.open'),add=(n,d)=>{if(pv&&GPREV.id===n.id)return;const y=genYear(n);if(y)(byD[d]=byD[d]||[]).push({y,name:shown(n).name})};
+  if(pv)(byD[GPREV.d]=byD[GPREV.d]||[]).push({y:GPREV.y,name:'السنة الجديدة'});
   if(fid==null||!node(fid))return byD;
   const ch=chainTo(fid);ch.forEach((n,i)=>add(n,i+1));
   let q=[[fid,ch.length]],seen=0;
   while(q.length&&seen<5000){const [id,d]=q.shift();kidsOf(id).forEach(k=>{if(!k||S.dels[k.id])return;seen++;add(k,d+1);q.push([k.id,d+1])})}
   return byD}
-function genRange(g,byD){
+// طول الجيل: يُستخرج من سنوات السلالة المدخلة (جيلان أو أكثر) ويُحصر بين ٢٥ و٣٥ سنة كما في دراسات الأنساب، وإلا ٣٠
+const GENMIN=25,GENMAX=35;
+function genLen(byD){const ks=Object.keys(byD).map(Number);if(ks.length<2)return GENL;
+  const md=v=>{const a=v.map(o=>o.y).sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+  const ys=ks.map(k=>md(byD[k])),mx=ks.reduce((a,b)=>a+b)/ks.length,my=ys.reduce((a,b)=>a+b)/ys.length;let nu=0,de=0;ks.forEach((x,i)=>{nu+=(x-mx)*(ys[i]-my);de+=(x-mx)**2});
+  return Math.max(GENMIN,Math.min(GENMAX,Math.round(de?nu/de:GENL)))}
+function genRange(g,byD){const L=genLen(byD);
   const ys=d=>byD[d].map(o=>o.y),med=v=>v.slice().sort((x,y)=>x-y)[v.length>>1];
-  if(byD[g]){const v=ys(g),a=Math.min(...v),b=Math.max(...v);return {a,b,doc:1,who:byD[g].map(o=>o.name)}}
+  if(byD[g]){const v=ys(g),a=Math.min(...v),b=Math.max(...v);return {a,b,c:med(v),doc:1,k:'موثّق',L,who:byD[g].map(o=>o.name)}}
   const ks=Object.keys(byD).map(Number).sort((x,y)=>x-y);
   let lo=null,hi=null;ks.forEach(k=>{if(k<g)lo=k;if(k>g&&hi==null)hi=k});
-  let c,d,who=[];
-  if(lo!=null&&hi!=null){const yl=med(ys(lo)),yh=med(ys(hi));c=yl+(g-lo)*(yh-yl)/(hi-lo);d=Math.min(g-lo,hi-g);who=byD[lo].concat(byD[hi]).map(o=>o.name)}
-  else if(lo!=null){c=med(ys(lo))+(g-lo)*GENL;d=g-lo;who=byD[lo].map(o=>o.name)}
-  else if(hi!=null){c=med(ys(hi))-(hi-g)*GENL;d=hi-g;who=byD[hi].map(o=>o.name)}
-  else{c=GB.y+(g-1)*GENL;d=GB.n?Math.max(2,Math.round(6/Math.sqrt(GB.n))):g+1}
+  let c,d,k,who=[];
+  if(lo!=null&&hi!=null){const yl=med(ys(lo)),yh=med(ys(hi)),st=(yh-yl)/(hi-lo);c=st>=GENMIN-5&&st<=GENMAX+5?yl+(g-lo)*st:yl+(g-lo)*L;d=Math.min(g-lo,hi-g);k='بين جيلين موثّقين';who=byD[lo].concat(byD[hi]).map(o=>o.name)}
+  else if(lo!=null){c=med(ys(lo))+(g-lo)*L;d=g-lo;k=d<=2?'قريب من موثّق':'تقدير بعيد';who=byD[lo].map(o=>o.name)}
+  else if(hi!=null){c=med(ys(hi))-(hi-g)*L;d=hi-g;k=d<=2?'قريب من موثّق':'تقدير بعيد';who=byD[hi].map(o=>o.name)}
+  else{k='تقدير عام';c=GB.y+(g-1)*L;d=GB.n?Math.max(2,Math.round(6/Math.sqrt(GB.n))):g+1}
   const u=Math.min(45,12+d*5),r5=v=>Math.round(v/5)*5;
-  return {a:r5(c-u),b:Math.min(2026,r5(c+u)),anc:who.length?1:0,who}}
+  return {a:r5(c-u),b:Math.min(2026,r5(c+u)),c:Math.round(c),k,L,anc:who.length?1:0,who}}
+let GCB=null;
+function genCardLine(n){if(n.id==='R')return '';const s=shown(n),y=+yrNum(s.by);
+  if(y&&!S.dels[n.id])return `<i class="gy doc">وُلد ${ar(y)}${s.cal==='م'?'م':'هـ'}</i>`;
+  if(!GCB||GCB.f!==S.focus)GCB={f:S.focus,byD:(GB=genBase(),genAnchors(S.focus))};
+  const r=genRange(genDepth(n.id),GCB.byD);return `<i class="gy">نحو ${ar(Math.round(r.c/5)*5)}م</i>`}
 function genPill(g,y,byD,on){const r=genRange(g,byD);
   const yrs=r.a===r.b?ar(r.a)+'م':ar(r.a)+'–'+ar(r.b)+'م';
-  const tip=r.doc?'سنة موثّقة: '+r.who.join('، '):r.anc?'محسوبة من سنة ميلاد: '+[...new Set(r.who)].join('، '):'تقدير عام: عريج ≈'+ar(GB.y)+'م'+(GB.n?' (محسوبة تلقائياً من '+ar(GB.n)+' سنة موثّقة)':' (افتراضي، لا توجد سنوات موثّقة بعد)')+' و'+ar(GENL)+' سنة للجيل';
+  const tip=r.doc?'سنة موثّقة: '+r.who.join('، '):r.anc?'محسوبة من سنة ميلاد: '+[...new Set(r.who)].join('، '):'تقدير عام: عريج ≈'+ar(GB.y)+'م'+(GB.n?' (محسوبة تلقائياً من '+ar(GB.n)+' سنة موثّقة)':' (افتراضي، لا توجد سنوات موثّقة بعد)')+' و'+ar(r.L)+' سنة للجيل';
   const sm=r.doc?'سنة موثّقة':(r.anc?'⚓ ':'')+ar(g2h(r.a))+'–'+ar(g2h(r.b))+'هـ';
-  return `<div class="gr${r.doc?' doc':''}${r.anc?' anc':''}${on?' on':''}" style="top:${y}px" title="${esc(tip)}"><b>الجيل ${ar(g)}</b><span>${yrs}</span><small>${sm}</small></div>`}
+  return `<div class="gr${r.doc?' doc':''}${r.anc?' anc':''}${on?' on':''}" style="top:${y}px" title="${esc(tip)}"><b>الجيل ${ar(g)}</b><span>${yrs}</span><small>${sm}</small><em class="gk${r.doc?' d':r.k==='بين جيلين موثّقين'?' m':''}">${r.k}</em></div>`}
 function drawLines(){const oc=$('oc'),svg=$('ocl');if(!svg)return;const W=oc.scrollWidth,H=oc.scrollHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const R=el=>({x:el.offsetLeft+el.offsetWidth/2,t:el.offsetTop,b:el.offsetTop+el.offsetHeight,l:el.offsetLeft,r:el.offsetLeft+el.offsetWidth});
   const pos=el=>{let x=0,y=0,e=el;while(e&&e!==oc){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x:x+el.offsetWidth/2,t:y,b:y+el.offsetHeight}};
@@ -494,20 +515,46 @@ $('ap').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b|
 function setZoom(z){S.zoom=Math.max(.6,Math.min(1.5,Math.round(z*10)/10));save();$('oc').style.zoom=S.zoom;drawLines()}
 $('zIn').onclick=()=>setZoom(S.zoom+.1);$('zOut').onclick=()=>setZoom(S.zoom-.1);$('zFit').onclick=()=>setZoom(1);
 // search
+// البحث: اسم واحد، أو اسم ثنائي/ثلاثي (الاسم ثم الأب ثم الجد)
+function qTokens(q){const w=clean(q).replace(/[،,]/g,' ').split(' ').filter(Boolean),out=[];
+  for(let i=0;i<w.length;i++){let t=w[i];if(/^(بن|ابن|بنت)$/.test(t))continue;
+    if(/^(عبد|ابو|أبو|آل|ال)$/.test(t)&&w[i+1])t=t+' '+w[++i];out.push(t)}return out}
+function chainNames(n){const a=[];let c=n,g=0;while(c&&g<8){a.push(norm(shown(c).name));const p=up(c.id);c=p!=null?node(p):null;g++}return a}
+const tokEq=(nm,t,last)=>last?nm.startsWith(t)||nm.startsWith(norm('آل '+t)):nm===t||nm===norm('آل '+t);
 $('q').addEventListener('input',()=>{const q=clean($('q').value),R=$('res');if(!q){R.hidden=true;return}
-  const nq=norm(q),hits=[];allBranches.forEach(b=>{if(norm(base[b].name).includes(nq))hits.push(base[b]);(function w(id){kidsOf(id).forEach(k=>{if(norm(shown(k).name).includes(nq))hits.push(k);w(k.id)})})(b)});
-  R.hidden=false;R.innerHTML=`<div class="rh">${hits.length?ar(hits.length)+' نتيجة — اختر الاسم للانتقال إليه':'لا يوجد اسم مطابق'}</div>`+hits.slice(0,100).map(k=>`<button data-s="${k.id}"><b>${esc(shown(k).name)}</b><small>${k.parent!=null?'بن '+esc(pathOf(k.parent).slice().reverse().slice(0,4).join(' بن ')):''}</small></button>`).join('')});
+  const toks=qTokens(q).map(norm).filter(Boolean),multi=toks.length>1,hits=[];
+  const test=k=>{if(!multi)return norm(shown(k).name).includes(norm(q));const cn=chainNames(k);return cn.length>=toks.length&&toks.every((t,i)=>tokEq(cn[i],t,i===toks.length-1))};
+  allBranches.forEach(b=>{if(test(base[b]))hits.push(base[b]);(function w(id){kidsOf(id).forEach(k=>{if(test(k))hits.push(k);w(k.id)})})(b)});
+  R.hidden=false;R.innerHTML=`<div class="rh">${hits.length?ar(hits.length)+' نتيجة'+(multi?' للاسم '+(toks.length===2?'الثنائي':'الثلاثي')+' «'+esc(q)+'»':'')+' — اختر الاسم للانتقال إليه':multi?'لا يوجد اسم بهذا التسلسل. اكتب الاسم ثم الأب ثم الجد، مثل: محمد سعد ناصر':'لا يوجد اسم مطابق'}</div>`+hits.slice(0,100).map(k=>`<button data-s="${k.id}"><b>${esc(shown(k).name)}</b><small>${k.parent!=null?'بن '+esc(pathOf(k.parent).slice().reverse().slice(0,4).join(' بن ')):''}</small></button>`).join('')});
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=idOf(b.dataset.s);
   $('q').value='';$('res').hidden=true;go(id,'jump')});
 
 // ----- sheets -----
 let cur=null;
 const open=id=>$(id).classList.add('open'),close=id=>$(id).classList.remove('open');
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.modal').classList.remove('open');gpClear()});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){m.classList.remove('open');gpClear()}}));
 document.querySelectorAll('.pills').forEach(w=>w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
 function whyGet(box,note){const on=$(box).querySelector('.pills .on'),t=clean($(note).value);return [on?on.textContent:'',t].filter(Boolean).join(' — ')}
 function whySet(box,note,v){$(box).querySelectorAll('.pills button').forEach(x=>x.classList.remove('on'));$(note).value='';if(!v)return;const p=v.split(' — ');const b=[...$(box).querySelectorAll('.pills button')].find(x=>x.textContent===p[0]);if(b){b.classList.add('on');$(note).value=p.slice(1).join(' — ')}else $(note).value=v}
+// معاينة التوزيع التلقائي وفحص المنطق أثناء إدخال السنة
+const yrsW=n=>n===1?'سنة واحدة':n===2?'سنتان':n<=10?ar(n)+' سنوات':ar(n)+' سنة';
+function genCheck(id,parentId,gy){const W=[],fy=parentId!=null?genYear(node(parentId)):0;
+  if(fy){if(gy<=fy)W.push('السنة تجعله أكبر من أبيه '+esc(shown(node(parentId)).name)+' (وُلد '+ar(fy)+'م). تأكد منها.');else if(gy-fy<15)W.push('الفرق بينه وبين أبيه '+yrsW(gy-fy)+' فقط، والمعتاد ١٥ سنة فأكثر. تأكد منها.')}
+  if(id!=null)kidsOf(id).forEach(k=>{const ky=genYear(k);if(!ky)return;if(ky<=gy)W.push('ابنه '+esc(shown(k).name)+' مولود '+ar(ky)+'م، أي قبل أبيه أو معه.');else if(ky-gy<15)W.push('الفرق بينه وبين ابنه '+esc(shown(k).name)+' '+yrsW(ky-gy)+' فقط.')});
+  return W}
+function genPrev(box,d,by,cal,id,parentId,lineId){const y=+yrNum(by);
+  if(!y){GPREV=null;$(box).textContent='';drawLines();return}
+  const gy=cal==='م'?y:h2g(y);if(gy<1400||gy>2030){GPREV=null;$(box).textContent='السنة خارج المدى المعقول.';drawLines();return}
+  GPREV={id,d,y:gy};const W=genCheck(id,parentId,gy);GB=genBase();const byD=genAnchors(lineId),fmt=g=>{const r=genRange(g,byD);return 'الجيل '+ar(g)+': '+(r.a===r.b?ar(r.a):ar(r.a)+'–'+ar(r.b))+'م'};
+  $(box).innerHTML='<b>توزيع تلقائي:</b> هذا الاسم في الجيل '+ar(d)+' ('+ar(gy)+'م). بعد الحفظ تصبح الأجيال المجاورة في سلالته:<br>'+[d-1,d+1].filter(g=>g>=1).map(fmt).join(' · ')+'<br><span style="font-size:12px">طول الجيل المستخدم: '+ar(genLen(byD))+' سنة</span>'+W.map(w=>'<span class="gwarn">⚠ '+w+'</span>').join('');
+  drawLines()}
+function gpClear(){if(GPREV){GPREV=null;drawLines()}}
+function editPrevNow(){const n=node(cur);genPrev('mEditPrev',genDepth(cur),$('mEditBy').value,$('mEditCal').value,cur,n?up(cur):null,cur)}
+$('mEditBy').addEventListener('input',editPrevNow);$('mEditCal').addEventListener('change',editPrevNow);
+function addPrevNow(){const r=[...$('mAddRows').children].find(x=>+yrNum(x.querySelector('.ky').value));
+  genPrev('mAddPrev',genDepth(cur)+1,r?r.querySelector('.ky').value:'',r?r.querySelector('.kc').value:'هـ',null,cur,cur)}
+$('mAddRows').addEventListener('input',addPrevNow);$('mAddRows').addEventListener('change',addPrevNow);
 // add
 function addRow(v){const d=document.createElement('div');d.className='kblk';const i=$('mAddRows').children.length+1;
   d.innerHTML=`<div class="krow"><input class="inp kn" aria-label="اسم ${i}" placeholder="اسم الابن ${ar(i)}" value="${esc(v||'')}"><button class="rm" aria-label="حذف السطر">✕</button></div><div class="yr"><span>سنة الميلاد (اختياري)</span><input class="inp ky" inputmode="numeric" maxlength="4" placeholder="مثال: ١٤٢٠" aria-label="سنة ميلاد ${i} (اختياري)"><select class="kc" aria-label="التقويم ${i}"><option value="هـ">هجري</option><option value="م">ميلادي</option></select></div>`;
@@ -552,6 +599,7 @@ $('mDelOk').onclick=()=>{const id=cur,n=node(id);
   else{const rm=new Set([id]);let ch=true;while(ch){ch=false;S.adds.forEach(a=>{if(!rm.has(a.id)&&rm.has(a.parent)){rm.add(a.id);ch=true}})}S.adds=S.adds.filter(a=>!rm.has(a.id));save();close('mDel');go(n.parent,'up');refresh('keep');toast('تم الحذف من طلبك')}};
 
 // ----- summary / review / send -----
+openAdd=(o=>id=>{o(id);addPrevNow()})(openAdd);openEdit=(o=>id=>{o(id);editPrevNow()})(openEdit);
 function counts(){return{a:S.adds.length,e:Object.keys(S.edits).length,d:Object.keys(S.dels).length}}
 function renderSum(){const c=counts(),t=c.a+c.e+c.d;
   $('sum').innerHTML=t?`<b>طلبك: ${ar(t)} ${t===1?'عملية':'عمليات'}</b><span>${ar(c.a)} إضافة · ${ar(c.e)} تعديل · ${ar(c.d)} حذف</span>`:`<b>لا توجد طلبات بعد</b><span>اختر اسماً وأضف أبناءه أو عدّله</span>`;$('btnReview').disabled=!t;document.body.classList.toggle('has-req',t>0)}
