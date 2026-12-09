@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أجيال العرجان عبر الزمن</title>
+<meta name="claude:search" content="خط زمني لأجيال شجرة نسب عائلية مقروءة من الشجرة نفسها، كل جيل بسنة ميلاد تقديرية وعدد أسمائه وأمثلة منها. بجانب كل جيل أحداث الجزيرة العربية التي عاصرها، مع تصفية لأحداث الجنوب وعسير ونجد، وتعليم التواريخ التقريبية والروايات التي تحتاج تحقق، ومصدر لكل حدث. يمكن تحميل ملف إكسل للشجرة لتحديث الأجيال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, family heritage
+   IDEA a genealogist's ledger: each generation a dated line, with its real names and the events it lived through
+   PICTURE a true-scale time band 1440→today, generation ticks above, events below, southern events marked
+   COLOUR sand ground, deep ink, palm green, saffron for anchors, dashed for uncertain
+   TYPE Reem Kufi + IBM Plex Sans Arabic
+   LAYOUT title + controls across the top, band full width, filters, ledger rows beneath; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f4ead7,#17130d);--card:light-dark(#fbf5e9,#211b13);--ink:light-dark(#2a1d0e,#f1e6d2);--soft:light-dark(#6e5a40,#b9a68a);--line:light-dark(#dccaa8,#3a3022);--green:light-dark(#2f6b3a,#7fc28b);--gold:light-dark(#9a640a,#e9b04a);--war:light-dark(#a3362a,#e07a6c);--state:light-dark(#2f6b3a,#7fc28b);--life:light-dark(#3d5f8c,#8fb2e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h1{font:700 clamp(32px,5vw,50px)/1.1 "Reem Kufi",serif;margin:0 0 8px;text-wrap:balance}
+h2{font:700 24px/1.2 "Reem Kufi",serif;margin:0 0 10px}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.ctrl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ctrl output{color:var(--green);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--green);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:15px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:44px}
+.btn:hover,.btn[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.btn[aria-pressed=true]{background:color-mix(in srgb,var(--green) 12%,transparent)}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
+.stats div{font-size:14px;color:var(--soft)}.stats b{display:block;font:700 26px/1.1 "Reem Kufi",serif;color:var(--ink)}
+.fig{position:relative;height:200px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-family:"IBM Plex Sans Arabic",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px}
+.filters span{font-weight:600;margin-inline-end:4px}
+.row{display:grid;grid-template-columns:64px 130px minmax(0,1.15fr) minmax(0,1.5fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.gen{font:700 30px/1 "Reem Kufi",serif;color:var(--green)}
+.gen small{display:block;font:500 13px "IBM Plex Sans Arabic";color:var(--soft);margin-top:4px}
+.yr{font-weight:600;white-space:nowrap}
+.yr span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.who{font-weight:600}
+.who em{display:block;font-style:normal;font-weight:400;font-size:14px;color:var(--soft)}
+.chain{font-size:14px;font-weight:400;margin-top:4px}
+.chain i{font-style:normal;color:var(--soft)}
+.bars{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;font-weight:400;color:var(--soft)}
+.ev{display:grid;gap:9px}
+.e{border-inline-start:3px solid var(--c);padding-inline-start:10px}
+.e.u{border-inline-start-style:dashed}
+.e b{font-weight:600}
+.e span{display:block;font-size:14px;color:var(--soft)}.e span.tag{display:inline-block;font-size:13px}
+.e a{color:var(--soft);font-size:13px}
+.tag{display:inline-block;font-size:13px;border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-inline-start:6px;font-weight:500;white-space:nowrap}
+.tag.s{color:var(--green)}.tag.a{color:var(--gold)}.tag.r{color:var(--war)}
+.none{color:var(--soft);font-size:14px}
+.warn{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin-top:18px}
+.warn p{margin:0 0 6px}.warn p:last-child{margin:0}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.notes h3{font:700 20px "Reem Kufi",serif;margin:0 0 6px}
+.notes p{margin:0;color:var(--soft)}
+.src{margin:0;padding-inline-start:20px;color:var(--soft);font-size:14px;columns:2 320px;column-gap:32px}
+.src li{margin-bottom:6px;break-inside:avoid}.src a{color:var(--ink)}
+.file{position:absolute;width:1px;height:1px;opacity:0}
+@media(max-width:820px){.top{grid-template-columns:1fr}.notes{grid-template-columns:1fr}}
+@media(max-width:640px){.row{grid-template-columns:54px minmax(0,1fr);gap:6px 14px}.row .who,.row .ev{grid-column:2}.gen{font-size:24px}.fig{height:180px}}
+</style></head><body>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>أجيال العرجان عبر الزمن</h1>
+      <p class="lead">الأجيال هنا مقروءة من شجرة العرجان نفسها: عدد أسماء كل جيل، وأمثلة منها، وسلسلتا نسب كاملتان من آل راجح وآل مقبل. وبجانب كل جيل ما عاصره من أحداث، مع أحداث الجنوب وديار عبيدة.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="ctrl">
+      <label for="anchor">ميلاد عريج بن شداد تقريباً <output id="anchorOut"></output></label>
+      <input type="range" id="anchor" min="1440" max="1700" step="5" value="1505">
+      <label for="glen">طول الجيل <output id="glenOut"></output></label>
+      <input type="range" id="glen" min="25" max="38" step="1" value="30">
+      <div class="btns">
+        <button class="btn" id="reset" type="button">إرجاع القيم الأصلية</button>
+        <button class="btn" id="young" type="button">قدّر من أصغر جيل</button>
+        <label class="btn" for="xl" style="display:inline-flex;align-items:center">تحميل إكسل الشجرة</label>
+        <input class="file" type="file" id="xl" accept=".xlsx,.xls,.csv">
+      </div>
+      <p class="hint" id="srcNote"></p>
+    </div>
+  </div>
+  <div class="fig" id="fig"><svg id="svg" aria-label="شريط زمني للأجيال والأحداث"></svg></div>
+  <div class="legend">
+    <span><i style="background:var(--green)"></i>قيام دول وتوحيد</span>
+    <span><i style="background:var(--war)"></i>معارك وحملات</span>
+    <span><i style="background:var(--life)"></i>قحط ووباء واقتصاد</span>
+    <span><i style="background:none;border:2px solid var(--soft)"></i>حدث في الجنوب وديار عبيدة (دائرة مفرّغة الحافة)</span>
+    <span><i style="background:var(--gold)"></i>تاريخ موثّق لجدّ (يُضاف لاحقاً)</span>
+  </div>
+  <div class="warn" id="warn"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="filters" role="group" aria-label="تصفية الأحداث">
+    <span>الأحداث:</span>
+    <button class="btn" type="button" data-f="all" aria-pressed="true">الكل</button>
+    <button class="btn" type="button" data-f="south" aria-pressed="false">الجنوب وديار عبيدة</button>
+    <button class="btn" type="button" data-f="north" aria-pressed="false">نجد والحجاز والخليج</button>
+  </div>
+  <p class="hint">بدون علامة = تاريخ ثابت في المصادر. <span class="tag a">تقريبي</span> = السنة متقاربة أو مختلف فيها. <span class="tag r">رواية تحتاج تحقق</span> = مصدرها رواة القبائل أو حسابات غير محكّمة.</p>
+  <div id="rows"></div>
+  <p class="hint" style="margin-top:14px">سنوات الأجيال كلها تقديرية بهامش ±50 سنة تقريباً. «الجيل» هنا مستوى في الشجرة، وبعض المستويات أسماء أسر (مثل آل شنان) لا شخص واحد.</p>
+</div></section>
+
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap notes">
+  <div><h3>كيف حُسبت السنوات</h3><p>ميلاد الجيل = ميلاد عريج + (رقم الجيل − 1) × طول الجيل. العرجان في الشجرة هو الجيل الأول، وآل راجح وآل مقبل الثاني، والبطون الأربعة الثالث. والهجري محوَّل تقريبياً.</p></div>
+  <div><h3>من أين جاء 1505م</h3><p>من مرساة عليا: عرار بن شهوان آل ضيغم نحو 850هـ. أما زر «قدّر من أصغر جيل» فيحسب من الأسفل: أصغر جيل في الشجرة مواليد نحو 1985م تقريباً.</p></div>
+  <div><h3>ما الذي يدقّق النموذج</h3><p>أي جدّ له تاريخ ثابت (صك، وفاة، حادثة يذكرها كبار السن) يصبح مرساة ذهبية، ويُعاد حساب فرعه منه. وأحداث «رواية تحتاج تحقق» تُثبَّت أو تُحذف بعد مراجعة مصدرها.</p></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>مصادر الأحداث</h2>
+  <ol class="src" id="srcs"></ol>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const TREE=[[0,"عبيدة"],[1,"العرجان"],[2,"آل راجح"],[3,"آل نومة"],[4,"ناصر"],[5,"حمد"],[5,"سالم (الحضيرمة)"],[6,"ناصر"],[7,"سالم"],[8,"ناصر"],[9,"فلاح"],[10,"عجب"],[11,"ناصر"],[11,"ذياب"],[11,"عبدالله"],[10,"عبدالله"],[11,"فهد"],[11,"منصور"],[11,"فلاح"],[11,"محمد"],[10,"ناصر"],[11,"مناحي"],[12,"ناصر"],[12,"عبدالله"],[12,"محمد"],[12,"فلاح"],[11,"فلاح"],[12,"مناحي"],[12,"فهد"],[12,"عبدالله"],[12,"ماجد"],[12,"بندر"],[12,"محمد"],[12,"ناصر"],[10,"سعد"],[11,"فهد"],[11,"عبدالله"],[10,"مناحي"],[10,"شقران"],[10,"محمد"],[11,"عبدالله"],[11,"فلاح"],[11,"ناصر"],[11,"متعب"],[9,"سالم (الحرير)"],[10,"حمد"],[11,"سلمان"],[11,"فهد"],[11,"عبدالله"],[11,"ناصر"],[11,"مفلح"],[11,"خالد"],[11,"سالم"],[10,"سلمان"],[11,"ناصر"],[11,"خالد"],[11,"حمد"],[9,"أوبير"],[9,"عجب"],[4,"الحمران"],[4,"الزوايد"],[5,"مبارك"],[6,"محمد"],[7,"راشد"],[7,"معجب"],[8,"محمد"],[9,"حمد"],[9,"عبدالله"],[9,"عبدالرحمن"],[9,"معجب"],[9,"راشد"],[9,"سعد"],[9,"مبارك"],[5,"مسعر"],[6,"مضف"],[7,"خلف"],[8,"عبدالله"],[9,"خلف"],[10,"عبدالله"],[10,"محمد"],[9,"حمود"],[10,"نهار"],[10,"عبدالله"],[10,"محمد"],[10,"ناصر"],[10,"مبارك"],[10,"فالح"],[10,"سعيد"],[10,"خلف"],[8,"سعيد"],[9,"عبدالله"],[10,"ناصر"],[10,"سعيد"],[8,"محمد"],[9,"نهار"],[10,"عبدالله"],[10,"أحمد"],[10,"سالم"],[10,"سعيد"],[10,"نايف"],[10,"محمد"],[5,"سعيد"],[6,"فرحان"],[7,"سعيد"],[8,"فرحان"],[9,"مذكر"],[10,"سعيد"],[11,"فرحان"],[11,"مذكر"],[11,"محمد"],[11,"ماجد"],[5,"قاسي"],[6,"نادر"],[7,"ضيدان"],[8,"شارع"],[8,"سعيد"],[8,"نادر"],[8,"جديع"],[7,"جديع"],[8,"محمد"],[8,"شديد"],[8,"خالد"],[8,"سعيد"],[8,"نادر"],[8,"فيحان"],[4,"هادي (أهل دهر)"],[5,"محمد"],[6,"مسعود"],[7,"آل سردي"],[7,"محمد"],[8,"عبدالله"],[9,"محمد"],[9,"علي"],[4,"علي"],[5,"شايع"],[6,"ماجد"],[7,"عبدالهادي"],[8,"ماجد"],[9,"عيد"],[9,"سعد"],[9,"عبدالله"],[9,"خالد"],[9,"عبدالهادي"],[10,"سعد"],[10,"عبدالله"],[10,"ماجد"],[10,"سعيد"],[10,"خالد"],[9,"سعيد"],[5,"مطيع"],[6,"معدي"],[7,"سعيد"],[7,"ناصر"],[8,"معدي"],[9,"محمد"],[9,"عبدالله"],[9,"ناصر"],[7,"سالم"],[8,"عيد"],[8,"سعد"],[8,"ماجد"],[3,"آل فاضل"],[4,"آل عوض"],[4,"آل عاصي"],[4,"آل حزمان"],[4,"آل معصب (عامر)"],[4,"آل حشحش"],[4,"آل قنفذ"],[4,"العنثري (عائض)"],[4,"آل جاهل"],[2,"آل مقبل"],[3,"آل زاهب"],[4,"آل طيبة"],[5,"فارس"],[4,"آل عوض"],[5,"مسفر"],[6,"جار الله"],[6,"علي"],[4,"الوهطة"],[5,"رفدان"],[6,"حمد"],[7,"سعيد"],[8,"فهيد"],[9,"محمد"],[10,"سلطان"],[10,"فهد"],[10,"علي"],[10,"سعد"],[9,"راشد"],[10,"عبدالله"],[9,"سعيد"],[10,"عبدالله"],[10,"مبارك"],[10,"فهد"],[9,"حمد"],[10,"أحمد"],[10,"فيصل"],[10,"محمد"],[9,"عبدالله"],[10,"فهد"],[10,"حمد"],[10,"مبارك"],[9,"فهد"],[10,"عادل"],[10,"محمد"],[10,"عبدالله"],[10,"ناصر"],[10,"خالد"],[4,"آل حسن"],[5,"عبدالله"],[5,"عبيد"],[6,"سالم"],[7,"محمد"],[7,"فالح"],[8,"مطلق"],[8,"راشد"],[8,"فهد"],[8,"حمد"],[8,"مبارك"],[8,"سالم"],[8,"خالد"],[8,"محمد"],[6,"مطلق"],[7,"عامر"],[8,"مطلق"],[9,"عامر"],[9,"عبدالعزيز"],[8,"بندر"],[8,"خالد"],[9,"عبدالله"],[8,"حسن"],[8,"عبدالله"],[9,"حسن"],[9,"محمد"],[7,"عبدالله"],[6,"حمد"],[7,"خالد"],[8,"ناصر"],[8,"حمد"],[7,"عبدالله"],[8,"حمد"],[8,"أحمد"],[7,"إبراهيم"],[7,"محمد"],[8,"حمد"],[7,"فالح"],[8,"محمد"],[8,"سعود"],[8,"بدر"],[7,"ناصر"],[8,"خالد"],[8,"محمد"],[8,"حمد"],[6,"مبارك"],[7,"محمد"],[8,"فهد"],[7,"عبدالله"],[8,"مبارك"],[8,"فهد"],[8,"محمد"],[8,"عامر"],[5,"عقل"],[6,"سند"],[6,"عبدالله"],[7,"مطلق"],[7,"حمد"],[8,"مطلق"],[8,"عبدالله"],[4,"آل حموه"],[5,"وازع"],[6,"سيف"],[3,"آل شطيف"],[4,"آل جراب"],[5,"غانم"],[6,"مقروع"],[7,"محمد"],[8,"سيف"],[9,"محمد"],[6,"محمد (الغربي)"],[7,"ظافر"],[8,"سعد (راعي)"],[9,"عبدالله"],[10,"مبارك"],[11,"عائض"],[11,"عبدالله"],[11,"محمد"],[10,"سعد"],[11,"ناصر"],[11,"ماجد"],[11,"عبدالله"],[10,"عبدالهادي"],[11,"ماجد"],[11,"عبدالله"],[11,"عامر"],[10,"عبدالرحمن"],[11,"ناصر"],[11,"فيصل"],[11,"عبدالهادي"],[11,"سعد"],[10,"سعيد"],[11,"منصور"],[11,"عبدالعزيز"],[11,"عيد"],[11,"فهد"],[11,"عبدالله"],[11,"خالد"],[11,"مطلق"],[11,"محمد"],[8,"مطلق"],[9,"مجاد"],[10,"عبدالله"],[11,"مجاد"],[11,"مطلق"],[11,"مشاري"],[11,"محمد"],[11,"سعد"],[11,"عبدالعزيز"],[11,"راشد"],[10,"محمد"],[11,"ماجد"],[11,"مجاد"],[11,"مطلق"],[11,"عيد"],[11,"سعد"],[10,"راشد"],[11,"بندر"],[11,"عبدالله"],[11,"مطلق"],[11,"عبدالرحمن"],[10,"مطلق"],[11,"مجاد"],[11,"محمد"],[6,"الجعيل"],[7,"راشد"],[7,"سعيد"],[4,"آل قنفذ"],[5,"معيض"],[6,"آل محمد"],[6,"آل صقيع"],[6,"آل الحسن"],[4,"آل شنان"],[5,"مقعد"],[6,"هديب"],[7,"محمد"],[8,"عيد"],[9,"مجعد"],[10,"سامي"],[11,"بدر"],[11,"محمد"],[11,"عبدالعزيز"],[10,"محمد"],[11,"عبدالله"],[11,"طلال"],[11,"ماجد"],[10,"ماجد"],[11,"فيصل"],[10,"مبارك"],[11,"سعد"],[10,"راشد"],[11,"محمد"],[6,"محمد"],[7,"مقعد"],[8,"جريذي"],[9,"محمد"],[10,"مقعد"],[11,"عبدالله"],[11,"محمد"],[10,"عيد"],[11,"محمد"],[11,"خالد"],[11,"عبدالهادي"],[11,"فيصل"],[11,"سعد"],[10,"عبدالهادي"],[11,"محمد"],[11,"بدر"],[11,"طلال"],[5,"عرعر"],[6,"محمد"],[7,"مبارك"],[8,"بطي"],[9,"وازع"],[10,"محمد"],[11,"وازع"],[11,"عبدالله"],[9,"مبارك"],[9,"منصور"],[10,"بطي"],[5,"هادي"],[6,"ظافر"],[7,"فارس"],[8,"سحمي"],[9,"سعد"],[10,"حسن"],[11,"محمد"],[11,"سعد"],[11,"سعيد"],[11,"سحمي"],[11,"عبدالله"],[12,"حسن"],[11,"سيف"],[11,"فيصل"],[10,"مهدي"],[10,"مفلح"],[11,"تركي"],[11,"أحمد"],[10,"سعيد"],[11,"ماجد"],[11,"طارق"],[11,"فارس"],[10,"فارس"],[10,"علي"],[10,"سحمي"],[11,"راشد"],[11,"سعد"],[11,"حسن"],[10,"محمد"],[11,"سعد"],[9,"سعيد"],[10,"سعيد"],[11,"محمد"],[12,"عبدالعزيز"],[12,"فهد"],[11,"وازع"],[11,"علي"],[12,"تركي"],[12,"ماجد"],[11,"فارس"],[11,"حمود"],[11,"سعد"],[11,"طارق"],[11,"عبدالله"],[7,"آل ظبية هادي"],[8,"عائض"],[9,"عبدالهدي"],[10,"علي"],[11,"عبدالهادي"],[12,"محمد"],[12,"خالد"],[11,"سعد"],[11,"ضيف الله"],[12,"عبدالعزيز"],[11,"سيف"],[12,"علي"],[12,"مطلق"],[12,"محمد"],[11,"عبدالله"],[11,"عبدالرحمن"],[11,"حسن"],[12,"علي"],[12,"مشعل"],[11,"سعود"],[11,"محمد"],[12,"علي"],[12,"عبدالله"],[10,"محمد"],[11,"سحمي"],[12,"محمد"],[11,"سعد"],[12,"محمد"],[12,"علي"],[12,"فهد"],[11,"ملفي"],[12,"عبدالله"],[11,"حسن"],[11,"ناصر"],[11,"مطلق"],[11,"مسفر"],[11,"عبدالرحمن"],[11,"مشبب"],[11,"سلطان"],[11,"عائض"],[11,"علي"],[11,"عبدالهادي"],[10,"عائض"],[11,"عبدالله"],[11,"عبدالوهاب"],[11,"نايف"],[11,"محمد"],[11,"عبدالعزيز"],[11,"سعد"],[12,"احمد"],[11,"عبدالرحمن"],[11,"علي"],[12,"معاذ"],[12,"عائض"],[7,"مهدي"],[5,"قاعد"],[4,"الخشل"]];
+const S={
+ wye:['اليمن العثماني (ويكيبيديا)','https://en.wikipedia.org/wiki/Yemeni%E2%80%93Ottoman_conflicts'],
+ byssel:['معركة بسل (ويكيبيديا)','https://en.wikipedia.org/wiki/Battle_of_Byssel'],
+ qpedia:['موسوعة قحطان: نقلاً عن ابن غنام وابن بشر','http://qahtanpedia.blogspot.com/2018/03/blog-post_29.html'],
+ safra:['معركة وادي الصفراء (المعرفة)','https://www.marefa.org/%D9%85%D8%B9%D8%B1%D9%83%D8%A9_%D9%88%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%B5%D9%81%D8%B1%D8%A7%D8%A1'],
+ aidh:['عائض بن مرعي (ويكيبيديا)','https://en.wikipedia.org/wiki/Aidh_bin_Mar%27i_al-Yazidi'],
+ jash:['حساب «البيان في تاريخ قحطان» على إكس','https://x.com/albyan_qh/status/1882032934674211187'],
+ asir71:['الحملة العثمانية على عسير 1288–1289هـ (دراسة محكّمة)','https://search.emarefa.net/en/detail/BIM-1320659'],
+ upasir:['عسير العليا 1911–1920 (ويكيبيديا)','https://en.wikipedia.org/wiki/Sheikdom_of_Upper_Asir'],
+ unif:['الخط الزمني لتوحيد المملكة (سعوديبيديا)','https://saudipedia.com/en/timeline-of-the-unification-of-saudi-arabia'],
+ jed:['معاهدة جدة 2000 (ويكيبيديا)','https://en.wikipedia.org/wiki/Treaty_of_Jeddah_(2000)'],
+ gen:['مراجع التاريخ العام للجزيرة العربية','']
+};
+// [سنة, عنوان, تفصيل, نوع s/w/l, منطقة south/north, ثبوت ''/a/r, مصدر]
+const EV=[
+ [1517,'العثمانيون يدخلون الحجاز','بعد سقوط دولة المماليك','s','north','','gen'],
+ [1521,'البرتغاليون في البحرين وسواحل الخليج','نهاية نفوذ الجبور في الأحساء والبحرين','w','north','','gen'],
+ [1538,'أول حملة عثمانية على اليمن','بداية الحكم العثماني الأول في اليمن وتهامة','w','south','','wye'],
+ [1550,'العثمانيون يسيطرون على الأحساء','وتصبح «إيالة لحسا»','w','north','','gen'],
+ [1569,'حملة سنان باشا تستعيد صنعاء','بعد ثورة الزيدية، واستمرت حتى 1571 تقريباً','w','south','','wye'],
+ [1635,'خروج العثمانيين من اليمن','وتقوى الإمامة الزيدية في الجنوب؛ السنة بين 1635 و1636','w','south','a','wye'],
+ [1670,'بنو خالد يحكمون الأحساء','بعد إخراج الحامية العثمانية','s','north','a','gen'],
+ [1727,'تأسيس الدولة السعودية الأولى','في الدرعية (يوم التأسيس)','s','north','','gen'],
+ [1786,'شيخ من قحطان يبايع الدولة السعودية الأولى','سنة 1201هـ بحسب ابن غنام (التحويل للميلادي تقريبي)','s','north','a','qpedia'],
+ [1811,'معركة وادي الصفراء','قُتل فيها مانع بن كرم شيخ عبيدة وهادي بن قرملة شيخ قحطان بحسب ابن بشر (1226هـ). المعرفة تؤرخها 1812م','w','south','a','qpedia'],
+ [1815,'معركة بسل ثم سقوط تربة ورنية وبيشة','محمد علي باشا يكسر جيش الدرعية ويتقدم إلى أطراف ديار قحطان (يناير 1815)','w','south','','byssel'],
+ [1818,'سقوط الدرعية','بعد حملات محمد علي باشا (1811–1818)','w','north','','gen'],
+ [1824,'قيام الدولة السعودية الثانية','الإمام تركي بن عبدالله في الرياض','s','north','','gen'],
+ [1833,'عائض بن مرعي يتولى إمارة عسير','ويقاوم الحملات المصرية، وحكم أسرته يمتد إلى وفاته 1857','s','south','','aidh'],
+ [1840,'انسحاب القوات المصرية من الجزيرة','ومنها عسير وتهامة','w','south','a','gen'],
+ [1850,'معركة قلعة جاش في بلد المساردة من عبيدة','يام وقبائل قحطان بقيادة سالم بن شفلوت يصدّون حملة عثمانية متجهة إلى عسير (1266هـ)','w','south','r','jash'],
+ [1871,'الحملة العثمانية على عسير','ودخولها تحت الحكم العثماني المباشر (1288–1289هـ)','w','south','','asir71'],
+ [1871,'العثمانيون يعودون إلى الأحساء','حملة مدحت باشا','w','north','','gen'],
+ [1872,'العثمانيون يدخلون صنعاء','وتقوم ولاية اليمن العثمانية','w','south','','wye'],
+ [1891,'معركة المليداء','ونهاية الدولة السعودية الثانية','w','north','','gen'],
+ [1902,'الملك عبدالعزيز يسترد الرياض','بداية التوحيد، وأهل وادي الدواسر يبايعون','s','north','','unif'],
+ [1909,'«سنة الجوع» في نجد','قحط شديد، وتختلف سنته وتسميته بين المناطق','l','north','a','gen'],
+ [1911,'صلح دعّان','بين العثمانيين والإمام يحيى، وتعيين حسن بن عائض في أبها','s','south','','wye'],
+ [1913,'ضم الأحساء','وخروج العثمانيين منها','s','north','','gen'],
+ [1916,'حسن بن عائض يعلن استقلال عسير العليا','مع ضعف العثمانيين في الحرب العالمية الأولى','s','south','','upasir'],
+ [1919,'«سنة الرحمة»','وباء الحمى الإسبانية','l','north','a','gen'],
+ [1920,'معركة حجلة ودخول أبها','وضم عسير، ووصول الجيش السعودي إلى نجران','s','south','','unif'],
+ [1922,'حملة الأمير فيصل إلى أبها','وتثبيت الحكم السعودي في عسير','s','south','','unif'],
+ [1925,'ضم الحجاز','بعد مكة والطائف (1924) وجدة','s','north','','gen'],
+ [1930,'ضم جازان','الحسن الإدريسي يسلّم المنطقة','s','south','','unif'],
+ [1932,'توحيد المملكة العربية السعودية','','s','north','','gen'],
+ [1934,'الحرب السعودية اليمنية ومعاهدة الطائف','وضم نجران، قريبة من ديار عبيدة','w','south','','qpedia'],
+ [1938,'تدفق النفط من بئر الدمام 7','بداية التحول الاقتصادي','l','north','','gen'],
+ [1990,'حرب تحرير الكويت','1990–1991','w','north','','gen'],
+ [2000,'معاهدة جدة لترسيم الحدود مع اليمن','وتثبيت حدود الجنوب ومنها نجران وظهران الجنوب','s','south','','jed'],
+ [2016,'إطلاق رؤية 2030','','l','north','','gen']
+];
+const COL={s:'var(--state)',w:'var(--war)',l:'var(--life)'};
+const TAG={a:'<span class="tag a">تقريبي</span>',r:'<span class="tag r">رواية تحتاج تحقق</span>'};
+const NOW=2026,START=1440,YOUNG=1985;
+const $=id=>document.getElementById(id);
+const hij=g=>Math.round((g-622)*33/32);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let A=1505,L=30,F='all',G=null,srcLabel='';
+
+// يبني ملخص الأجيال من قائمة [مستوى, اسم]، حيث العرجان = 1
+function build(list){
+  const gens={},path={},chains={};let max=0;
+  for(const [d,n] of list){
+    if(d<1)continue;
+    path[d]=n;for(const k in path)if(+k>d)delete path[k];
+    const g=gens[d]||(gens[d]={n:0,names:{},br:{}});
+    g.n++;const clean=n.replace(/\s*\(.*\)$/,'');g.names[clean]=(g.names[clean]||0)+1;
+    if(d>=3){g.br[path[3]]=(g.br[path[3]]||0)+1}
+    if(d>max)max=d;
+    if(d>=2){const b=path[2];if(!chains[b]||d>chains[b].length)chains[b]=Array.from({length:d},(_,i)=>path[i+1])}
+  }
+  return {gens,max,chains,total:list.filter(x=>x[0]>=1).length};
+}
+function setTree(list,label){G=build(list);srcLabel=label;update()}
+
+function genYears(){const out=[];for(let g=1;g<=Math.max(G.max,1);g++)out.push({g,b:A+(g-1)*L});return out}
+function stats(){
+  const br=Object.keys(G.chains);
+  $('stats').innerHTML=`<div><b>${G.total}</b>اسماً في الشجرة</div><div><b>${G.max}</b>جيلاً من العرجان</div><div><b>${EV.filter(e=>e[4]==='south').length}</b>حدثاً عن الجنوب</div>`;
+  $('srcNote').textContent=srcLabel;
+  const last=A+(G.max-1)*L,needed=YOUNG-(G.max-1)*L;
+  $('warn').innerHTML=`<p><b>ملاحظة على التقدير:</b> بالقيم الحالية يولد الجيل ${G.max} (أصغر جيل في الشجرة) نحو ${last}م، بينما أسماؤه أسماء معاصرة (فهد، بندر، معاذ) مواليد نحو ${YOUNG}م تقريباً.</p><p>ولكي يلتقيا يكون ميلاد عريج نحو ${needed}م بطول جيل ${L} سنة. الفرق إما أن الشجرة تختصر أجيالاً لم تُكتب، أو أن المرساة العليا (850هـ) تخص أباً أبعد، أو أن طول الجيل أكبر. جرّب زر «قدّر من أصغر جيل».</p>`;
+}
+function rows(){
+  const Y=genYears();
+  const chainKeys=Object.keys(G.chains);
+  $('rows').innerHTML=Y.map((x,i)=>{
+    const next=i+1<Y.length?Y[i+1].b:NOW+1;
+    const lo=i===0?START:x.b;
+    const ev=EV.filter(e=>e[0]>=lo&&e[0]<next&&(F==='all'||e[4]===F));
+    const g=G.gens[x.g]||{n:0,names:{},br:{}};
+    const top=Object.entries(g.names).sort((a,b)=>b[1]-a[1]).slice(0,6).map(a=>a[0]);
+    const ch=chainKeys.map(k=>G.chains[k][x.g-1]?`<div class="chain"><i>سلسلة ${esc(k)}:</i> ${esc(G.chains[k][x.g-1])}</div>`:'').join('');
+    const br=Object.entries(g.br).map(([k,v])=>`<span>${esc(k)} ${v}</span>`).join('');
+    const head=x.g===1?'عريج بن شداد<em>جدّ العرجان، وأخواه مهدي وفلاح</em>':`${g.n} ${g.n===1?'اسم':g.n<=10?'أسماء':'اسماً'}<em>${esc(top.join('، '))}${Object.keys(g.names).length>6?'…':''}</em>`;
+    return `<div class="row"><div class="gen">${x.g}<small>الجيل</small></div>
+    <div class="yr">نحو ${x.b}م<span>نحو ${hij(x.b)}هـ</span></div>
+    <div class="who">${head}${x.g>2?ch:''}${br&&x.g>3?`<div class="bars">${br}</div>`:''}</div>
+    <div class="ev">${ev.length?ev.map(e=>`<div class="e${e[5]?' u':''}" style="--c:${COL[e[3]]}"><b>${e[0]}م · ${esc(e[1])}</b>${TAG[e[5]]||''}${e[2]?'<span>'+esc(e[2])+'</span>':''}${S[e[6]][1]?`<a href="${S[e[6]][1]}" target="_blank" rel="noopener">المصدر: ${esc(S[e[6]][0])}</a>`:''}</div>`).join(''):'<span class="none">لا حدث مسجّل في هذا النطاق</span>'}</div></div>`}).join('');
+}
+const s=$('svg'),fig=$('fig');
+function draw(){
+  if(!G)return;
+  const W=fig.clientWidth,H=fig.clientHeight,m=24,narrow=W<560;
+  const x=y=>W-m-(y-START)/(NOW-START)*(W-2*m);
+  const mid=H*.5;let h='';
+  h+=`<line x1="${m}" x2="${W-m}" y1="${mid}" y2="${mid}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`;
+  (narrow?[1500,1700,1900]:[1500,1600,1700,1800,1900,2000]).forEach(t=>{h+=`<text x="${x(t)}" y="${H-10}" text-anchor="middle" font-size="13" fill="var(--soft)">${t}م</text>`});
+  genYears().forEach(g=>{const X=x(g.b);h+=`<line x1="${X}" x2="${X}" y1="${mid-26}" y2="${mid}" stroke="var(--green)" stroke-width="2"/><circle cx="${X}" cy="${mid-30}" r="${g.g===1?7:4.5}" fill="var(--green)"/>`;
+    if(g.g===1||g.g===G.max||(!narrow&&g.g%2===1))h+=`<text x="${X}" y="${mid-44}" text-anchor="middle" font-size="13" fill="var(--green)" font-weight="600">${g.g===1?'عريج':'ج'+g.g}</text>`});
+  const yy=x(YOUNG);h+=`<line x1="${yy}" x2="${yy}" y1="${mid-6}" y2="${mid+6}" stroke="var(--gold)" stroke-width="3"/>`;
+  EV.filter(e=>F==='all'||e[4]===F).forEach(e=>{const X=x(e[0]),sth=e[4]==='south';h+=`<circle cx="${X}" cy="${mid+(sth?32:18)}" r="5" fill="${sth?'var(--card)':COL[e[3]]}" stroke="${COL[e[3]]}" stroke-width="${sth?2.5:0}" ${e[5]?'stroke-dasharray="2 2"':''}><title>${e[0]} ${esc(e[1])}</title></circle>`});
+  h+=`<text x="${W-m}" y="22" text-anchor="start" font-size="13" fill="var(--soft)">الأجيال</text><text x="${W-m}" y="${mid+58}" text-anchor="start" font-size="13" fill="var(--soft)">الأحداث</text>`;
+  s.innerHTML=h;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+function update(){A=+$('anchor').value;L=+$('glen').value;$('anchorOut').textContent=A+'م · '+hij(A)+'هـ';$('glenOut').textContent=L+' سنة';stats();rows();draw()}
+$('anchor').addEventListener('input',update);$('glen').addEventListener('input',update);
+$('reset').addEventListener('click',()=>{$('anchor').value=1505;$('glen').value=30;update()});
+$('young').addEventListener('click',()=>{const v=Math.round((YOUNG-(G.max-1)*L)/5)*5;$('anchor').value=Math.max(1440,Math.min(1700,v));update()});
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;document.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o===b));rows();draw()}));
+// قراءة إكسل الشجرة المصدّر من لوحة التحكم: كل صف فيه الاسم في عمود يدل على عمقه
+$('xl').addEventListener('change',async ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  try{
+    if(!window.XLSX)throw 'مكتبة الإكسل لم تُحمّل';
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    const R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+    let c0=-1;const list=[];
+    for(const r of R){
+      let j=-1;for(let k=r.length-1;k>=0;k--)if(String(r[k]).trim()){j=k;break}
+      if(j<0)continue;const n=String(r[j]).trim();
+      if(c0<0){if(n.replace(/\s/g,'')==='العرجان'){c0=j;list.push([1,n])}continue}
+      if(j<=c0)break;list.push([j-c0+1,n]);
+    }
+    if(list.length<3)throw 'لم أجد «العرجان» في الملف';
+    setTree(list,'المصدر: '+f.name+' ('+list.length+' اسماً)');
+  }catch(e){$('srcNote').textContent='تعذّرت قراءة الملف: '+e}
+});
+$('srcs').innerHTML=Object.values(S).filter(x=>x[1]).map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')+'<li>الأحداث العامة غير المربوطة بمصدر هنا من مراجع التاريخ السعودي المعروفة، وأبقيناها كما في النسخة الأولى.</li>';
+setTree(TREE,'المصدر: الشجرة المضمّنة في لوحة التحكم (ديسمبر 2026). حمّل إكسل الشجرة من لوحة التحكم لتحديثها.');
+}
+</script>
+</body></html>
