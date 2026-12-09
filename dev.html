@@ -317,6 +317,16 @@ const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 
 // ----- data -----
 const base={};D.nodes.forEach(n=>base[n.id]=n);
+// ----- سنوات موثّقة مضمّنة في نسخة المطورين (للتجربة إلى أن تُعتمد من لوحة التحكم) -----
+const DEV_SEED=[
+  {chain:['فهد','محمد','فهيد','آل مجدل'],by:'1340',cal:'هـ'},
+  {chain:['محمد','عبدالله','محمد'],tag:'جخدب',by:'1350',cal:'هـ'}];
+(function(){const nm=n=>String(n&&n.name||'').replace(/\s*\(.*?\)\s*/g,'').trim(),txt=n=>String((n&&n.name||'')+' '+(n&&n.line2||''));
+  const find=(sd,tag)=>D.nodes.filter(n=>{let c=n;const seen=[];for(const w of sd.chain){if(!c||nm(c)!==w)return false;seen.push(c);c=base[c.parent]}
+      return !tag||seen.some(x=>txt(x).includes(tag))});
+  DEV_SEED.forEach(sd=>{let hits=find(sd,sd.tag);if(!hits.length&&sd.tag){const h=find(sd);if(h.length===1)hits=h}
+    console.log('[dev-seed]',sd.chain.join(' بن '),sd.by+sd.cal,'→',hits.length,'تطابق');
+    hits.forEach(n=>{if(!n.by){n.by=sd.by;n.cal=sd.cal;n.seeded=1}})})})();
 const kidMap={};D.nodes.forEach(n=>{(kidMap[n.parent]=kidMap[n.parent]||[]).push(n)});
 let nseq=S.adds.reduce((m,a)=>Math.max(m,+String(a.id).slice(1)||0),0);
 const ROOT={id:'R',name:'العرجان',line2:'',parent:null,fixed:true};
