@@ -181,6 +181,9 @@ img,svg{max-width:100%}
 .gr span{display:block;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
 .gr small{display:block;font-size:10px;color:var(--mut);white-space:nowrap}
 .gr.on{border:1.5px solid var(--g)}
+.gr.anc{border-style:dashed;border-color:var(--gold)}.gr.anc small{color:var(--gold9)}
+.gr small{white-space:normal!important}
+.grk{position:absolute;left:0;bottom:6px;width:86px;font-size:9.5px;color:var(--mut);line-height:1.6;text-align:center}.grk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px;vertical-align:middle;border:1px solid var(--gold);background:var(--gold1)}.grk i.k2{background:#fff;border-style:dashed}
 .gr.doc{background:var(--gold1);border-color:var(--gold)}.gr.doc b,.gr.doc span{color:var(--gold9)}
 .zoom{left:auto!important;right:10px}
 .grh{position:absolute;left:0;top:-30px;width:86px;text-align:center;font-size:10px;color:var(--mut)}
@@ -370,25 +373,32 @@ function renderTree(how){
 const GEN0=1505,GENL=30;
 const h2g=h=>Math.round(h*32/33+622),g2h=g=>Math.round((g-622)*33/32);
 function genDepth(id){return chainTo(id).length}
-function genAnchors(){const byD={};
-  const all=D.nodes.concat(S.adds);
-  all.forEach(n=>{if(!inBranch(n.id))return;const s=shown(n);if(S.dels[n.id])return;const y=+s.by;if(!y)return;
-    const gy=s.cal==='م'?y:h2g(y);if(gy<1400||gy>2030)return;const d=genDepth(n.id);(byD[d]=byD[d]||[]).push(gy)});
+// المراسي من سلالة الاسم فقط: هو وآباؤه وذريته، فلا تؤثر سنة فرع على فرع آخر
+function genYear(n){if(!n||S.dels[n.id])return 0;const s=shown(n),y=+yrNum(s.by);if(!y)return 0;
+  const gy=s.cal==='م'?y:h2g(y);return gy<1400||gy>2030?0:gy}
+function genAnchors(fid){const byD={},add=(n,d)=>{const y=genYear(n);if(y)(byD[d]=byD[d]||[]).push({y,name:shown(n).name})};
+  if(fid==null||!node(fid))return byD;
+  const ch=chainTo(fid);ch.forEach((n,i)=>add(n,i+1));
+  let q=[[fid,ch.length]],seen=0;
+  while(q.length&&seen<5000){const [id,d]=q.shift();kidsOf(id).forEach(k=>{if(!k||S.dels[k.id])return;seen++;add(k,d+1);q.push([k.id,d+1])})}
   return byD}
 function genRange(g,byD){
-  if(byD[g]){const v=byD[g],a=Math.min(...v),b=Math.max(...v);return a===b?{a:a-5,b:b+5,doc:1}:{a,b,doc:1}}
-  const med=v=>v.slice().sort((x,y)=>x-y)[v.length>>1];
+  const ys=d=>byD[d].map(o=>o.y),med=v=>v.slice().sort((x,y)=>x-y)[v.length>>1];
+  if(byD[g]){const v=ys(g),a=Math.min(...v),b=Math.max(...v);return {a,b,doc:1,who:byD[g].map(o=>o.name)}}
   const ks=Object.keys(byD).map(Number).sort((x,y)=>x-y);
   let lo=null,hi=null;ks.forEach(k=>{if(k<g)lo=k;if(k>g&&hi==null)hi=k});
-  let c,d;
-  if(lo!=null&&hi!=null){const yl=med(byD[lo]),yh=med(byD[hi]);c=yl+(g-lo)*(yh-yl)/(hi-lo);d=Math.min(g-lo,hi-g)}
-  else if(lo!=null){c=med(byD[lo])+(g-lo)*GENL;d=g-lo}
-  else if(hi!=null){c=med(byD[hi])-(hi-g)*GENL;d=hi-g}
+  let c,d,who=[];
+  if(lo!=null&&hi!=null){const yl=med(ys(lo)),yh=med(ys(hi));c=yl+(g-lo)*(yh-yl)/(hi-lo);d=Math.min(g-lo,hi-g);who=byD[lo].concat(byD[hi]).map(o=>o.name)}
+  else if(lo!=null){c=med(ys(lo))+(g-lo)*GENL;d=g-lo;who=byD[lo].map(o=>o.name)}
+  else if(hi!=null){c=med(ys(hi))-(hi-g)*GENL;d=hi-g;who=byD[hi].map(o=>o.name)}
   else{c=GEN0+(g-1)*GENL;d=g+1}
   const u=Math.min(45,12+d*5),r5=v=>Math.round(v/5)*5;
-  return {a:r5(c-u),b:Math.min(2026,r5(c+u))}}
+  return {a:r5(c-u),b:Math.min(2026,r5(c+u)),anc:who.length?1:0,who}}
 function genPill(g,y,byD,on){const r=genRange(g,byD);
-  return `<div class="gr${r.doc?' doc':''}${on?' on':''}" style="top:${y}px"><b>الجيل ${ar(g)}</b><span>${ar(r.a)}–${ar(r.b)}م</span><small>${r.doc?'فيه سنة موثّقة':ar(g2h(r.a))+'–'+ar(g2h(r.b))+'هـ'}</small></div>`}
+  const yrs=r.a===r.b?ar(r.a)+'م':ar(r.a)+'–'+ar(r.b)+'م';
+  const tip=r.doc?'سنة موثّقة: '+r.who.join('، '):r.anc?'محسوبة من سنة ميلاد: '+[...new Set(r.who)].join('، '):'تقدير عام: عريج ≈'+GEN0+'م و'+GENL+' سنة للجيل';
+  const sm=r.doc?'سنة موثّقة':(r.anc?'⚓ ':'')+ar(g2h(r.a))+'–'+ar(g2h(r.b))+'هـ';
+  return `<div class="gr${r.doc?' doc':''}${r.anc?' anc':''}${on?' on':''}" style="top:${y}px" title="${esc(tip)}"><b>الجيل ${ar(g)}</b><span>${yrs}</span><small>${sm}</small></div>`}
 function drawLines(){const oc=$('oc'),svg=$('ocl');if(!svg)return;const W=oc.scrollWidth,H=oc.scrollHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const R=el=>({x:el.offsetLeft+el.offsetWidth/2,t:el.offsetTop,b:el.offsetTop+el.offsetHeight,l:el.offsetLeft,r:el.offsetLeft+el.offsetWidth});
   const pos=el=>{let x=0,y=0,e=el;while(e&&e!==oc){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x:x+el.offsetWidth/2,t:y,b:y+el.offsetHeight}};
@@ -404,8 +414,8 @@ function drawLines(){const oc=$('oc'),svg=$('ocl');if(!svg)return;const W=oc.scr
       ln(x1,y,x2,y);r.forEach(k=>ln(k.x,y,k.x,k.t))});
     if(tops.length>1)ln(trunkX,tops[0]-14,trunkX,tops[tops.length-1]-14)}
   svg.innerHTML=L.join('');
-  oc.querySelectorAll('.gr,.grh').forEach(e=>e.remove());
-  const g=genDepth(S.focus),byD=genAnchors(),mid=o=>(o.t+o.b)/2;let gh='<div class="grh">سنوات الجيل</div>';
+  oc.querySelectorAll('.gr,.grh,.grk').forEach(e=>e.remove());
+  const g=genDepth(S.focus),byD=genAnchors(S.focus),mid=o=>(o.t+o.b)/2;let gh='<div class="grh">سنوات الجيل</div>';
   if(up)gh+=genPill(g-1,mid(pos(up)),byD);
   gh+=genPill(g,mid(F),byD,true);
   if(kids.length){const t0=Math.min(...kids.map(k=>k.t)),r0=kids.filter(k=>k.t===t0)[0];gh+=genPill(g+1,mid(r0),byD)}
