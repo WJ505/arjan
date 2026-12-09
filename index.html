@@ -22,12 +22,39 @@
   @keyframes s{to{transform:rotate(360deg)}}
   .alt{font-size:13px}.alt a{color:#0e6b4a}
   @media (prefers-reduced-motion:reduce){.load i{animation:none}}
+  .upd{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;align-items:center;gap:10px;background:#0e6b4a;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5;max-width:92vw}
+  .upd.show{display:flex}
+  .upd button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:6px 12px;background:#fff;color:#0e6b4a;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="load" id="ld"><i></i><b>🌳 شجرة أنساب قبائل العرجان</b><span>جاري تحميل صفحة المساهمين…</span><span class="alt">إذا تأخرت، <a href="https://script.google.com/macros/s/AKfycbwUIQnKO2rw4GEcUea8azhZjhikzv5wpvw4SPIhO5NHE3cfdHeWTidmlOQRrxrc9o5f3A/exec" target="_top">افتحها مباشرة من هنا</a></span></div>
   <iframe id="app" src="https://script.google.com/macros/s/AKfycbwUIQnKO2rw4GEcUea8azhZjhikzv5wpvw4SPIhO5NHE3cfdHeWTidmlOQRrxrc9o5f3A/exec" title="شجرة أنساب قبائل العرجان — المساهمة" allow="clipboard-write; fullscreen" onload="document.getElementById('ld').style.display='none'"></iframe>
+  <div class="upd" id="upd" role="status" aria-live="polite"><span>🌳 نُشر تحديث جديد للشجرة</span><button id="updBtn">تحديث الآن</button></div>
 </div>
+<script>
+/* يتأكد من وجود نسخة أحدث من الشجرة (ختم stamp) ويحدّث الصفحة:
+   - عند الرجوع للصفحة أو التطبيق: تحديث تلقائي
+   - أثناء الاستخدام: شريط «تحديث الآن» حتى لا تضيع كتابة المساهم */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbwUIQnKO2rw4GEcUea8azhZjhikzv5wpvw4SPIhO5NHE3cfdHeWTidmlOQRrxrc9o5f3A/exec';
+  var app=document.getElementById('app'),bar=document.getElementById('upd'),cur=null,busy=false,last=0;
+  function reload(){bar.classList.remove('show');document.getElementById('ld').style.display='';app.src=API}
+  function check(auto){
+    if(busy||Date.now()-last<20000)return;busy=true;last=Date.now();
+    fetch(API+'?action=tree&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(t){
+      var s=t&&t.tree&&t.tree.stamp;if(!s)return;
+      if(cur===null){cur=s;return}
+      if(s!==cur){cur=s;if(auto)reload();else bar.classList.add('show')}
+    }).catch(function(){}).then(function(){busy=false});
+  }
+  document.getElementById('updBtn').onclick=reload;
+  app.addEventListener('load',function(){if(cur===null)setTimeout(function(){check(false)},1500)},{once:true});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});
+  window.addEventListener('pageshow',function(e){if(e.persisted)check(true)});
+  setInterval(function(){if(document.visibilityState==='visible')check(false)},180000);
+})();
+</script>
 </body>
 </html>
