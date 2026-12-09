@@ -362,7 +362,7 @@ function chainTo(id){const a=[];let c=id,g=0;while(c!=null&&g<90){a.unshift(node
 function branchOfId(id){let c=id,g=0;while(c!=null&&g<90){if(allBranches.includes(c))return c;c=up(c);g++}return null}
 const stOf=id=>id==='R'?'':S.dels[id]?'del':!base[id]?'new':S.edits[id]?'ed':'';
 const kidWord=n=>n===0?'بدون أبناء':n===1?'ابن واحد':n===2?'ابنان':n<=10?ar(n)+' أبناء':ar(n)+' ابناً';
-function sub(n){if(groupIds.includes(n.id))return ar(kidsOf(n.id).length)+' فروع · '+ar(descCount(n.id))+' اسم';if(n.id==='R')return ar(allBranches.length)+' فروع · '+ar(descCount('R'))+' اسم';const s=shown(n),st=stOf(n.id),k=kidsOf(n.id).length;
+function sub(n){if(groupIds.includes(n.id))return ar(kidsOf(n.id).length)+' فروع · '+ar(descCount(n.id))+' اسم';if(n.id==='R')return ar(allBranches.length)+' فروع · '+ar(descCount('R')+1)+' اسم';const s=shown(n),st=stOf(n.id),k=kidsOf(n.id).length;
   if(st==='new')return 'جديد'+(s.g==='f'?' · بنت':'');if(st==='del')return 'حذف مقترح';if(st==='ed'&&base[n.id].name!==s.name)return 'كان: '+base[n.id].name;
   return (s.g==='f'?'بنت · ':'')+(s.dead?'رحمه الله · ':'')+kidWord(k)}
 
@@ -463,7 +463,7 @@ function drawLines(){const oc=$('oc'),svg=$('ocl');if(!svg)return;const W=oc.scr
 addEventListener('resize',()=>drawLines());
 function renderPanel(){const f=node(S.focus),s=shown(f),st=stOf(f.id),fx=isFixed(f.id),ch=chainTo(f.id);
   const lin=pathOf(f.parent).slice().reverse().slice(0,3);
-  if(f.id==='R'){$('ap').innerHTML=`<div class="ap-h"><b>العرجان</b><span>${ar(allBranches.length)} فروع · ${ar(descCount('R'))} اسم — اختر الفرع للدخول إليه</span></div>`;return}
+  if(f.id==='R'){$('ap').innerHTML=`<div class="ap-h"><b>العرجان</b><span>${ar(allBranches.length)} فروع · ${ar(descCount('R')+1)} اسم — اختر الفرع للدخول إليه</span></div>`;return}
   $('ap').innerHTML=`<div class="ap-h"><b>${esc(s.name)}</b><span>${lin.length?'بن '+esc(lin.join(' بن '))+' · ':''}${kidWord(kidsOf(f.id).length)} · ${ar(descCount(f.id))} من الذرية</span></div>
   <div class="ap-b">
     <button class="b-add" data-a="add" ${st==='del'?'disabled':''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>إضافة ابن</button>
